@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import type { ReactNode } from "react";
@@ -39,10 +40,17 @@ export function AccessibilityProvider({
     ...defaultSettings,
   }));
   const [isPanelOpen, setIsPanelOpen] = useState(false);
+  // The pre-hydration state object. While `settings` still points at it, the
+  // save effect must not run: in React StrictMode the effects are mounted
+  // twice, and writing these defaults would clobber the persisted settings
+  // before the second load pass reads them back.
+  const initialSettingsRef = useRef(settings);
+  const hydratedRef = useRef(false);
 
   // Load persisted settings once, after mount (SSR/hydration safe).
   useEffect(() => {
     const stored = loadSettings(storageKey, { ...DEFAULT_SETTINGS, ...defaultSettings });
+    hydratedRef.current = true;
     if (stored) {
       setSettings(stored);
     }
@@ -51,6 +59,9 @@ export function AccessibilityProvider({
 
   // Persist + apply DOM effects whenever settings change.
   useEffect(() => {
+    if (!hydratedRef.current || settings === initialSettingsRef.current) {
+      return;
+    }
     saveSettings(storageKey, settings);
     applySettings(settings);
     return () => {

@@ -1,4 +1,9 @@
-# @company/accessibility-widget
+# accessibility-widget-tr
+
+[![CI](https://github.com/omerrFurkan/accessibility-widget/actions/workflows/ci.yml/badge.svg)](https://github.com/omerrFurkan/accessibility-widget/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
+**English summary:** Turkish-first, self-hostable WCAG 2.2 AA accessibility widget for React and Next.js. SSR-safe, no third-party CDN, KVKK/GDPR-friendly. Includes text scaling, Turkish/English TTS, contrast modes, color-blindness filters, a bundled dyslexia font, reading guides, focus management, skip links and six one-tap accessibility profiles. Live in production at [Yüksek İhtisas University](https://yuksekihtisas.edu.tr).
 
 React uygulamaları için modern, hafif ve gömülebilir bir erişilebilirlik widget’ı. Performans ve kullanılabilirlikten ödün vermeden web sitelerinin erişilebilirliğini artırır, WCAG 2.2 AA bilinçli olarak geliştirilmiştir.
 
@@ -31,13 +36,13 @@ React uygulamaları için modern, hafif ve gömülebilir bir erişilebilirlik wi
 ## Kurulum
 
 ```bash
-npm install @company/accessibility-widget
+npm install accessibility-widget-tr
 ```
 
 Stil dosyasını bir kez içe aktarın:
 
 ```tsx
-import "@company/accessibility-widget/style.css";
+import "accessibility-widget-tr/style.css";
 ```
 
 ## Kullanım
@@ -46,7 +51,7 @@ import "@company/accessibility-widget/style.css";
 import {
   AccessibilityProvider,
   AccessibilityWidget,
-} from "@company/accessibility-widget";
+} from "accessibility-widget-tr";
 
 export default function App() {
   return (
@@ -65,7 +70,7 @@ export default function App() {
 | Prop | Tip | Varsayılan | Açıklama |
 |---|---|---|---|
 | `defaultSettings` | `Partial<AccessibilitySettings>` | — | Kalıcı ayar yokken kullanılacak değerler |
-| `storageKey` | `string` | `"@company/accessibility-widget:settings"` | localStorage anahtarı |
+| `storageKey` | `string` | `"@company/accessibility-widget:settings"` | localStorage anahtarı (mevcut kurulumlarla geriye dönük uyumluluk için korunur) |
 
 ### Widget seçenekleri
 
@@ -120,7 +125,7 @@ Belirteçler: `Alt`, `Ctrl`/`Control`, `Shift`, `Meta`/`Cmd` + son tuş `A-Z` ve
 Kalıcı ayarlar hidratasyondan sonra geri yüklenir. İlk boyamada uygulamak için `<head>` içine erken betik ekleyin:
 
 ```tsx
-import { createEarlyApplyScript } from "@company/accessibility-widget";
+import { createEarlyApplyScript } from "accessibility-widget-tr";
 
 // Next.js App Router / herhangi bir MPA <head>:
 <script dangerouslySetInnerHTML={{ __html: createEarlyApplyScript() }} />
@@ -167,3 +172,11 @@ Provider ayarları `localStorage`’da tutar, `<html>` / `<body>` üzerine `a11y
 - **2.4.7 Odak görünürlüğü:** sarı `outline` (`#fbbf24`), odak tuzağı `Tab` sarma, `inert` + `aria-hidden` filtresi
 - **4.1.3 Durum mesajları:** `aria-live="polite" role="status" aria-atomic` ile profil/dil/sıfırla anonsu
 - **2.5.8 Hedef boyutu:** profil bilgi butonu `24px` (AA)
+
+## Katkı
+
+Katkı rehberi: [CONTRIBUTING.md](./CONTRIBUTING.md). Hata bildirimi ve özellik önerileri için [GitHub Issues](https://github.com/omerrFurkan/accessibility-widget/issues) kullanılabilir.
+
+## Lisans
+
+[MIT](./LICENSE) © 2026 Ömer Furkan Sivri.

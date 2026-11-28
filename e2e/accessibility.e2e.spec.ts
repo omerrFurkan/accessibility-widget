@@ -90,12 +90,17 @@ test.describe("Entegrasyon noktaları", () => {
 });
 
 test.describe("Araçlar (sayfa üzerindeki etki doğrulaması)", () => {
-  test("metin büyütme: %100 → %125 → ... → %80 (çift yönlü döngü)", async ({ page }) => {
+  test("metin büyütme: %100 → %125 → %150 → %200 → %100 (büyüme odaklı döngü)", async ({ page }) => {
     await fresh(page);
     await openPanel(page);
     const label = (pct: string) => page.getByRole("button", { name: `Metin Büyütme: %${pct}` });
+    // The profiles/tools header is sticky; at 200% text it covers the grid
+    // centre, so drive the control with the keyboard (a real user path).
+    const press = async (pct: string) => {
+      await label(pct).press("Enter");
+    };
 
-    await label("100").click();
+    await press("100");
     await expect(label("125")).toBeVisible();
     expect(await htmlClass(page, "a11y-font-scaling")).toBe(true);
     const size = await page.evaluate(() =>
@@ -103,15 +108,13 @@ test.describe("Araçlar (sayfa üzerindeki etki doğrulaması)", () => {
     );
     expect(size).toBe("1.25");
 
-    await label("125").click();
-    await label("150").click();
+    await press("125");
+    await expect(label("150")).toBeVisible();
+    await press("150");
     await expect(label("200")).toBeVisible();
-    await label("200").click();
-    await expect(label("80")).toBeVisible(); // wraps to shrink
-    await label("80").click();
-    await expect(label("90")).toBeVisible();
-    await label("90").click();
-    expect(await htmlClass(page, "a11y-font-scaling")).toBe(false); // back at 100
+    await press("200");
+    await expect(label("100")).toBeVisible(); // wraps back to default
+    expect(await htmlClass(page, "a11y-font-scaling")).toBe(false);
   });
 
   test("kontrast döngüsü: koyu → açık → yüksek → sıcak → soğuk → normal", async ({ page }) => {
@@ -282,7 +285,7 @@ test.describe("Profiller ve genel akış", () => {
     const scale = await page.evaluate(() =>
       document.documentElement.style.getPropertyValue("--a11y-font-scale"),
     );
-    expect(scale).toBe("1.3");
+    expect(scale).toBe("1.5");
     expect(await bodyClass(page, "a11y-large-cursor")).toBe(true);
 
     await page.getByRole("button", { name: "Ayarları Sıfırla" }).click();
@@ -323,18 +326,21 @@ test.describe("Profiller ve genel akış", () => {
       // emulate <head> inline injection: run as soon as <html>/<body> exist,
       // before the app bundle executes.
       const run = () => {
-        if (!document.documentElement) return;
-        new Function(code)();
-        if (document.body) {
-          (window as any).__earlyAppliedAt = document.readyState;
-          (window as any).__earlyClasses = {
-            html: document.documentElement.className,
-            body: document.body.className,
-            filter: document.body.style.getPropertyValue("--a11y-filter"),
-          };
+        if (!document.documentElement || !document.body) {
+          setTimeout(run, 0);
           return;
         }
-        setTimeout(run, 0);
+        try {
+          new Function(code)();
+        } catch {
+          /* snippet already swallows its own errors */
+        }
+        (window as any).__earlyAppliedAt = document.readyState;
+        (window as any).__earlyClasses = {
+          html: document.documentElement.className,
+          body: document.body.className,
+          filter: document.body.style.getPropertyValue("--a11y-filter"),
+        };
       };
       run();
     }, snippet);

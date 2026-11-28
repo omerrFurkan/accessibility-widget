@@ -119,7 +119,7 @@ export default function App() {
             <a href="https://yiu.edu.tr" target="_blank" rel="noreferrer">
               yiu.edu.tr
             </a>{" "}
-            referans alınarak oluşturuldu. Widget: @company/accessibility-widget
+            referans alınarak oluşturuldu. Widget: accessibility-widget-tr
           </p>
         </div>
       </footer>

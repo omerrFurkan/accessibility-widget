@@ -1,7 +1,7 @@
 {
-  "name": "@company/accessibility-widget",
+  "name": "accessibility-widget-tr",
   "version": "0.1.0",
-  "description": "A lightweight, embeddable accessibility widget for React applications (WCAG-focused)",
+  "description": "Turkish-first, WCAG 2.2 AA accessibility widget for React and Next.js applications",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -28,17 +28,40 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "tsc --noEmit"
+    "test:e2e": "playwright test",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "accessibility",
     "a11y",
     "widget",
     "wcag",
+    "wcag22",
     "react",
-    "nextjs"
+    "nextjs",
+    "turkish",
+    "erisilebilirlik",
+    "engelsiz",
+    "kvkk",
+    "gdpr"
   ],
   "license": "MIT",
+  "author": "Ömer Furkan Sivri",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omerrFurkan/accessibility-widget.git"
+  },
+  "homepage": "https://github.com/omerrFurkan/accessibility-widget#readme",
+  "bugs": {
+    "url": "https://github.com/omerrFurkan/accessibility-widget/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
